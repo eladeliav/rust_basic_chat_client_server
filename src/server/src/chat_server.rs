@@ -33,6 +33,7 @@ pub struct ChatServer {
 }
 
 
+// The impl for the ChatServer struct
 impl ChatServer {
     pub fn new(str_addr: &str, event_handler: Box<dyn ChatEventHandler + Send>) -> Result<Arc<Self>> {
         let listen_socket = TcpListener::bind(str_addr)?;
@@ -57,6 +58,7 @@ impl ChatServer {
 
         let server_copy = new_server.clone();
 
+        // Actually starting the thread
         thread::spawn(move || {
             info!("Started event loop handler");
             event_handler.handle_messages(server_copy);

@@ -22,7 +22,7 @@ fn main() {
         log::error!("Failed to create valid socket: {:?}", e);
         exit(1);
     });
-
+    // lmao
     let server_clone = shared_server.clone();
 
     ctrlc::set_handler(move || {
