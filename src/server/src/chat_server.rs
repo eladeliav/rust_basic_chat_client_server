@@ -60,7 +60,7 @@ impl ChatServer {
 
         // Actually starting the thread
         thread::spawn(move || {
-            info!("Started event loop handler");
+            info!("Initialized event loop handler");
             event_handler.handle_messages(server_copy);
         });
 
